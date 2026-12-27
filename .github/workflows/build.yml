@@ -1,0 +1,30 @@
+name: build
+on: [push, workflow_dispatch]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: microsoft
+          java-version: '25'
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '9.9.4'
+      - run: gradle build --stacktrace
+      - uses: actions/upload-artifact@v7
+        with:
+          name: zombie-arms-jar
+          path: build/libs/*.jar
+      - name: publish jar to Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "build-${{ github.run_number }}" build/libs/zombie-arms-1.0.0.jar \
+            --title "Zombie Arms (build ${{ github.run_number }})" \
+            --notes "Fabric, Minecraft 1.21.11"

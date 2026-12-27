@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "zombiearms",
+  "version": "${version}",
+  "name": "Zombie Arms",
+  "description": "Players hold their arms out like zombies. Visual only, client side.",
+  "environment": "client",
+  "mixins": ["zombiearms.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.21.11",
+    "java": ">=21"
+  }
+}

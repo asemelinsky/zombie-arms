@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "package": "com.example.zombiearms.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["HumanoidModelMixin"],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
